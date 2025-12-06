@@ -1,0 +1,5 @@
+{
+  "name": "WerkstattMaster Pro",
+  "description": "Eine professionelle Webanwendung für Kfz-Werkstätten zur Verwaltung von Kunden, Fahrzeugen, Terminen und Aufträgen, inklusive automatischer, gesetzeskonformer Rechnungsstellung und KI-gestützter Textoptimierung.",
+  "requestFramePermissions": []
+}
