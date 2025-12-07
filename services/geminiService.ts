@@ -1,10 +1,10 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
 const modelId = 'gemini-2.5-flash';
 
 export const optimizeOrderDescription = async (roughText: string): Promise<string> => {
-  if (!process.env.API_KEY) return roughText;
+  if (!import.meta.env.VITE_GEMINI_API_KEY) return roughText;
   
   try {
     const prompt = `
@@ -29,7 +29,7 @@ export const optimizeOrderDescription = async (roughText: string): Promise<strin
 };
 
 export const suggestRepairAction = async (vehicle: string, problem: string): Promise<string> => {
-  if (!process.env.API_KEY) return "Manuelle Diagnose erforderlich.";
+  if (!import.meta.env.VITE_GEMINI_API_KEY) return "Manuelle Diagnose erforderlich.";
 
   try {
     const prompt = `
@@ -58,7 +58,7 @@ export interface SuggestedItem {
 }
 
 export const suggestWorkItems = async (vehicle: string, description: string): Promise<SuggestedItem[]> => {
-  if (!process.env.API_KEY) return [];
+  if (!import.meta.env.VITE_GEMINI_API_KEY) return [];
 
   try {
     const prompt = `
