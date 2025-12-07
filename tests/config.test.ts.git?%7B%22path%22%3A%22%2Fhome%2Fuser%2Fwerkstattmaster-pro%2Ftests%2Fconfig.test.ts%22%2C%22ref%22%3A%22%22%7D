@@ -1,0 +1,107 @@
+import { describe, expect, test } from 'vitest';
+import { resolveConfig } from '../src/config';
+import path from 'node:path';
+
+describe('resolveConfig', () => {
+  test('should load default config if no config file is found', async () => {
+    const config = await resolveConfig(process.cwd());
+    expect(config).toEqual({
+      ignore: [],
+      rules: [],
+    });
+  });
+
+  test('should load config from specified path', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/basic'));
+    expect(config).toEqual({
+      ignore: ['node_modules'],
+      rules: [
+        {
+          pattern: 'src/**/*.ts',
+          lint: 'eslint --fix',
+        },
+      ],
+    });
+  });
+
+  test('should merge with default config', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/merge-default'));
+    expect(config).toEqual({
+      ignore: [], // default ignore is empty, so it remains empty
+      rules: [
+        {
+          pattern: 'src/**/*.ts',
+          lint: 'eslint --fix',
+        },
+      ],
+    });
+  });
+
+  test('should handle empty config file', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/empty'));
+    expect(config).toEqual({
+      ignore: [],
+      rules: [],
+    });
+  });
+
+  test('should return empty arrays for ignore and rules if not present', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/no-ignore-no-rules'));
+    expect(config).toEqual({
+      ignore: [],
+      rules: [],
+    });
+  });
+
+  test('should correctly parse gitignore format for ignore rules', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/gitignore-format'));
+    expect(config).toEqual({
+      ignore: ['node_modules', 'dist/', '*.log', 'temp/**'],
+      rules: [],
+    });
+  });
+
+  test('should resolve paths relative to the config file', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/relative-paths'));
+    const expectedRoot = path.resolve(__dirname, './fixtures/relative-paths');
+    expect(config).toEqual({
+      ignore: [],
+      rules: [
+        {
+          pattern: path.join(expectedRoot, 'src/**/*.ts'),
+          lint: 'eslint --fix',
+        },
+        {
+          pattern: path.join(expectedRoot, 'dist/**/*.js'),
+          lint: 'prettier --write',
+        },
+      ],
+    });
+  });
+
+  test('should load JS config file', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/js-config'));
+    expect(config).toEqual({
+      ignore: ['foo.js'],
+      rules: [
+        {
+          pattern: 'src/**/*.js',
+          lint: 'custom-js-lint',
+        },
+      ],
+    });
+  });
+
+  test('should load TS config file', async () => {
+    const config = await resolveConfig(path.resolve(__dirname, './fixtures/ts-config'));
+    expect(config).toEqual({
+      ignore: ['bar.ts'],
+      rules: [
+        {
+          pattern: 'src/**/*.ts',
+          lint: 'custom-ts-lint',
+        },
+      ],
+    });
+  });
+});
