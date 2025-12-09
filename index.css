@@ -1,10 +1,7 @@
-
-tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Modern color palette */
-root {
+:root {
   --primary-color: #6366F1; /* Indigo */
   --secondary-color: #EC4899; /* Pink */
   --accent-color: #10B981; /* Emerald */
