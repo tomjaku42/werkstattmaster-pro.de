@@ -1,0 +1,43 @@
+type Customer @table {
+  firstName: String!
+  lastName: String!
+  createdAt: Timestamp!
+  email: String
+  phone: String
+  address: String
+}
+
+type Vehicle @table {
+  customer: Customer
+  make: String!
+  model: String!
+  licensePlate: String!
+  createdAt: Timestamp!
+  vin: String
+  year: Int
+}
+
+type Service @table {
+  name: String!
+  price: Float!
+  createdAt: Timestamp!
+  description: String
+}
+
+type WorkOrder @table {
+  customer: Customer
+  vehicle: Vehicle
+  orderDate: Timestamp!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  completionDate: Timestamp
+}
+
+type WorkOrderItem @table(key: ["workOrder", "service"]) {
+  workOrder: WorkOrder!
+  service: Service!
+  quantity: Int!
+  unitPrice: Float!
+  itemNotes: String
+}

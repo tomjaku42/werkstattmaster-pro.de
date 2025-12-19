@@ -75,4 +75,4 @@ export interface Appointment {
   orderId?: string;
 }
 
-export type Tab = 'dashboard' | 'customers' | 'vehicles' | 'appointments' | 'orders' | 'invoices' | 'notifications';
+export type Tab = 'dashboard' | 'customers' | 'vehicles' | 'appointments' | 'orders' | 'invoices';

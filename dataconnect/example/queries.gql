@@ -1,0 +1,40 @@
+mutation AddNewCustomer($firstName: String!, $lastName: String!, $email: String!, $phone: String, $address: String) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  customer_insert(data: {firstName: $firstName, lastName: $lastName, email: $email, phone: $phone, address: $address})
+}
+
+query GetCustomerById($customerId: UUID!) @auth(level: USER) {
+  customer(id: $customerId) {
+    id
+    firstName
+    lastName
+    email
+    phone
+    address
+    createdAt
+    vehicles_on_customer {
+      id
+      licensePlate
+      make
+      model
+      year
+    }
+    workOrders_on_customer {
+      id
+      orderDate
+      status
+    }
+  }
+}
+
+mutation UpdateWorkOrderStatus($workOrderId: UUID!, $status: String!) @auth(level: USER) {
+  workOrder_update(id: $workOrderId, data: {status: $status})
+}
+
+query ListAvailableServices @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  services {
+    id
+    name
+    description
+    price
+  }
+}
